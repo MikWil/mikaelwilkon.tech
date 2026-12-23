@@ -672,7 +672,7 @@
     </div>
     <div class="body">
       <form class="mailf" id="mailform" action="mailto:MikaelWilkon@gmail.com" method="get">
-        <label for="m-to">To:</label><input id="m-to" class="sunk" value="MikaelWilkon@gmail.com" readonly>
+        <label for="m-to">To:</label><input id="m-to" class="sunk" value="Mikael Wilkon" readonly>
         <label for="m-sub">Subject:</label><input id="m-sub" name="subject" class="sunk" value="Hej Mikael!">
         <textarea id="m-body" name="body" class="sunk" aria-label="Message">Hi Mikael,
 
@@ -705,7 +705,7 @@ TIPS
 - Do NOT run legacy_code.exe.
 
 CONTACT
-MikaelWilkon@gmail.com
+Open Mail on the desktop.
 
 Built with plain HTML, CSS and a little
 JavaScript. No frameworks, no trackers.</pre>
@@ -1099,14 +1099,16 @@ JavaScript. No frameworks, no trackers.</pre>
   $('[data-hello]').addEventListener('click', function () { alertBox(hellos[hi++ % 3] + ' That greeting was brought to you in one of Mikael\'s three languages.'); });
 
   /* ---------- mail ---------- */
+  var addr = $('#mailform').getAttribute('action').replace('mailto:', '');
   $('#send').addEventListener('click', function () {
     var s = encodeURIComponent($('#m-sub').value), b = encodeURIComponent($('#m-body').value);
-    window.location.href = 'mailto:MikaelWilkon@gmail.com?subject=' + s + '&body=' + b;
+    window.location.href = 'mailto:' + addr + '?subject=' + s + '&body=' + b;
     $('#mailtxt').textContent = 'Message handed to your mail program.';
   });
   $('#copy').addEventListener('click', function () {
-    var done = function () { $('#mailtxt').textContent = 'Address copied to the clipboard.'; notify({ app: 'Mail', icon: 'm-mail', title: 'Address copied', body: 'MikaelWilkon@gmail.com is on your clipboard.', actions: [] }); };
-    try { navigator.clipboard.writeText('MikaelWilkon@gmail.com').then(done, function () { $('#m-to').select(); }); } catch (e) { $('#m-to').select(); }
+    var fail = function () { $('#mailtxt').textContent = 'Could not copy. Use Send instead.'; };
+    var done = function () { $('#mailtxt').textContent = 'Address copied to the clipboard.'; notify({ app: 'Mail', icon: 'm-mail', title: 'Address copied', body: 'The address is on your clipboard.', actions: [] }); };
+    try { navigator.clipboard.writeText(addr).then(done, fail); } catch (e) { fail(); }
   });
 
   /* ---------- alert ---------- */
