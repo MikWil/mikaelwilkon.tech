@@ -1,0 +1,5 @@
+# Alla får läsa sidan, även AI-sök (ChatGPT, Claude, Perplexity, Copilot, Gemini).
+User-agent: *
+Allow: /
+
+Sitemap: https://mikaelwilkon.tech/sitemap.xml
